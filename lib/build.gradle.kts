@@ -58,6 +58,25 @@ afterEvaluate {
                 groupId = "mr.x.edithelper"
                 artifactId = "lib"
                 version = "1.0.0"
+
+                pom.withXml {
+                    val dependenciesNode = asNode().get("dependencies") as groovy.util.NodeList
+                    if (dependenciesNode.isNotEmpty()) {
+                        val dependencies = dependenciesNode[0] as groovy.util.Node
+                        val nodesToRemove = mutableListOf<groovy.util.Node>()
+
+                        dependencies.children().forEach { child ->
+                            if (child is groovy.util.Node && child.name() == "dependency") {
+                                val groupId = (child.get("groupId") as groovy.util.NodeList).text()
+                                if (groupId == "org.jetbrains.kotlin") {
+                                    nodesToRemove.add(child)
+                                }
+                            }
+                        }
+                        // 从 POM 中物理抹除
+                        nodesToRemove.forEach { dependencies.remove(it) }
+                    }
+                }
             }
         }
     }
