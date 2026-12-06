@@ -46,7 +46,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "mr.x.edithelper"
                 artifactId = "lib"
-                version = "1.0.0"
+                version = "2.0"
             }
         }
     }
